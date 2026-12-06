@@ -39,7 +39,7 @@ def add_task(e):
     task_html.id = task_id
 
     task_html_check = task_html.find("input")[0]
-    task_html_content = task_html.find("p")[0]
+    task_html_content = task_html.find(".task-content")[0]
     task_html_content._js.textContent = task["content"]
     task_list.append(task_html)
 
@@ -57,4 +57,5 @@ def add_task_event(e):
         add_task(e)
 
 
+pydom["#new-task-bin"][0].onclick = add_task
 new_task_content.onkeypress = add_task_event
